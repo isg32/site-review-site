@@ -1,69 +1,95 @@
-import Image from "next/image";
+import NavPill from "@/components/ui/NavPill";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <NavPill />
+
+      <main className="flex-1">
+        <section className="mx-auto max-w-[1200px] px-6 pt-24 pb-16 md:pt-32 md:pb-24">
+          <div className="max-w-3xl">
+            <h1 className="font-ppmondwest text-[40px] md:text-[54px] leading-[1.1] tracking-[-0.02em] text-graphite">
+              Put your site in front of real reviewers, live.
+            </h1>
+            <p className="mt-6 text-[16px] leading-[1.5] text-ash max-w-xl">
+              Add your website&rsquo;s URL, get back a review link. Anyone who
+              opens it sees your actual site, full screen, with a small notch
+              to leave a star rating and a written review — no account
+              required on their end.
+            </p>
+            <div className="mt-8 flex items-center gap-3">
+              <Button href="/auth/sign-up" variant="primary">
+                Get started →
+              </Button>
+              <Button href="/auth/sign-in" variant="secondary">
+                Sign in
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1200px] px-6 pb-16">
+          <div className="rounded-3xl bg-cerulean px-8 py-16 md:px-20 md:py-24 text-white">
+            <p className="font-ppmondwest text-[27px] md:text-[40px] leading-[1.1] tracking-[-0.02em] max-w-2xl">
+              &ldquo;Reviewers see the real page, not a screenshot.&rdquo;
+            </p>
+            <p className="mt-4 text-[15px] text-white/80 max-w-md">
+              Your site loads exactly as it is. Reviewers browse it and leave
+              feedback from a small floating notch — no separate tool to
+              learn.
+            </p>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
+          <h2 className="font-ppmondwest text-[27px] md:text-[40px] leading-[1.1] tracking-[-0.02em] text-graphite mb-12">
+            How it works
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                step: "01",
+                title: "Add your site",
+                body: "Sign up and paste your website's URL into your dashboard.",
+              },
+              {
+                step: "02",
+                title: "Get a review link",
+                body: "We generate a unique review link tied to your site.",
+              },
+              {
+                step: "03",
+                title: "Collect real reviews",
+                body: "Share the link. Visitors browse your live site and leave a name, star rating, and review from the notch.",
+              },
+            ].map((item) => (
+              <Card key={item.step} className="flex flex-col gap-3">
+                <span className="text-[13px] font-medium text-signal-blue">
+                  {item.step}
+                </span>
+                <h3 className="font-ppmondwest text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite">
+                  {item.title}
+                </h3>
+                <p className="text-[15px] leading-[1.5] text-ash">{item.body}</p>
+              </Card>
+            ))}
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="bg-paper border-t border-mist">
+        <div className="mx-auto max-w-[1200px] px-6 py-16">
+          <p className="font-ppmondwest text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite max-w-lg">
+            Built for makers who want to know what real visitors think.
+          </p>
+          <div className="mt-8 flex gap-6 text-[13px] text-ash">
+            <span>Reviewly</span>
+            <span>&copy; {new Date().getFullYear()}</span>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
