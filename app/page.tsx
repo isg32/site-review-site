@@ -8,8 +8,8 @@ export default function Home() {
     <>
       <NavPill />
 
-      <main className="flex-1">
-        <section className="mx-auto max-w-[1200px] px-6 pt-16 pb-12 sm:pt-24 sm:pb-16 md:pt-32 md:pb-24">
+      <main className="flex-1 flex flex-col gap-20 sm:gap-28 md:gap-36 pb-20 sm:pb-28 md:pb-36">
+        <section className="mx-auto max-w-[1200px] px-6 pt-20 sm:pt-28 md:pt-40 w-full">
           <div className="max-w-3xl">
             <h1 className="font-ppmondwest text-[32px] sm:text-[40px] md:text-[54px] leading-[1.1] tracking-[-0.02em] text-graphite">
               Put your site in front of real reviewers, live.
@@ -31,7 +31,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-6 pb-12 sm:pb-16">
+        <section className="mx-auto max-w-[1200px] px-6 w-full">
           <div className="rounded-3xl bg-cerulean px-6 py-12 sm:px-8 sm:py-16 md:px-20 md:py-24 text-white">
             <p className="font-ppmondwest text-[22px] sm:text-[27px] md:text-[40px] leading-[1.1] tracking-[-0.02em] max-w-2xl">
               &ldquo;Reviewers see the real page, not a screenshot.&rdquo;
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16 md:py-24">
+        <section className="mx-auto max-w-[1200px] px-6 w-full">
           <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-ppmondwest text-[22px] sm:text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite">
