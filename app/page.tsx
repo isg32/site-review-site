@@ -9,7 +9,7 @@ export default function Home() {
       <NavPill />
 
       <main className="flex-1 flex flex-col gap-20 sm:gap-28 md:gap-36 pb-20 sm:pb-28 md:pb-36">
-        <section className="mx-auto max-w-[1200px] px-6 pt-20 sm:pt-28 md:pt-40 w-full">
+        <section className="min-h-[75vh] flex items-center mx-auto max-w-[1200px] px-6 w-full">
           <div className="max-w-3xl">
             <h1 className="font-ppmondwest text-[32px] sm:text-[40px] md:text-[54px] leading-[1.1] tracking-[-0.02em] text-graphite">
               Put your site in front of real reviewers, live.
