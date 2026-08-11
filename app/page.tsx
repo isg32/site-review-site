@@ -1,6 +1,7 @@
 import NavPill from "@/components/ui/NavPill";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
@@ -43,53 +44,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how-it-works" className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16 md:py-24">
-          <h2 className="font-ppmondwest text-[22px] sm:text-[27px] md:text-[40px] leading-[1.1] tracking-[-0.02em] text-graphite mb-8 sm:mb-12">
-            How it works
-          </h2>
-          <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                title: "Add your site",
-                body: "Sign up and paste your website's URL into your dashboard.",
-              },
-              {
-                step: "02",
-                title: "Get a review link",
-                body: "We generate a unique review link tied to your site.",
-              },
-              {
-                step: "03",
-                title: "Collect real reviews",
-                body: "Share the link. Visitors browse your live site and leave a name, star rating, and review from the notch.",
-              },
-            ].map((item) => (
-              <Card key={item.step} className="flex flex-col gap-3">
-                <span className="text-[13px] font-medium text-signal-blue">
-                  {item.step}
-                </span>
-                <h3 className="font-ppmondwest text-[22px] sm:text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite">
-                  {item.title}
-                </h3>
-                <p className="text-[15px] leading-[1.5] text-ash">{item.body}</p>
-              </Card>
-            ))}
-          </div>
+        <section className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16 md:py-24">
+          <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-ppmondwest text-[22px] sm:text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite">
+                Curious how it fits together?
+              </h2>
+              <p className="mt-1.5 text-[15px] leading-[1.5] text-ash max-w-md">
+                From adding a URL to your first star rating — see the whole flow.
+              </p>
+            </div>
+            <Button href="/how-it-works" variant="secondary" className="shrink-0">
+              How it works →
+            </Button>
+          </Card>
         </section>
       </main>
 
-      <footer className="bg-paper border-t border-mist">
-        <div className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16">
-          <p className="font-ppmondwest text-[22px] sm:text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite max-w-lg">
-            Built for makers who want to know what real visitors think.
-          </p>
-          <div className="mt-8 flex gap-6 text-[13px] text-ash">
-            <span>Reviewly</span>
-            <span>&copy; {new Date().getFullYear()}</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
