@@ -60,13 +60,10 @@ export default function NavPill() {
             <ChevronDown open={open} />
           </button>
 
-          <Button href="/auth/sign-up" size="md" className="hidden sm:inline-flex shrink-0 whitespace-nowrap">
-            Get started
-          </Button>
           <Button
             href="/auth/sign-up"
             size="sm"
-            className="sm:hidden shrink-0 whitespace-nowrap"
+            className="shrink-0 whitespace-nowrap sm:px-4 sm:py-2.5 sm:text-[15px]"
             onClick={() => setOpen(false)}
           >
             Get started
@@ -81,7 +78,7 @@ export default function NavPill() {
               onClick={() => setOpen(false)}
               className="fixed inset-0 z-40 sm:hidden cursor-default"
             />
-            <div className="absolute left-1/2 top-full z-50 mt-2 w-44 -translate-x-1/2 rounded-2xl border border-mist bg-white shadow-subtle p-2 sm:hidden">
+            <div className="absolute left-1/2 top-full z-50 mt-2 w-44 -translate-x-1/2 rounded-2xl border border-twilight/80 bg-white/85 backdrop-blur-md shadow-sm p-2 sm:hidden">
               <Link
                 href="/how-it-works"
                 onClick={() => setOpen(false)}
