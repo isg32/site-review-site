@@ -5,11 +5,11 @@ type Variant = "primary" | "secondary" | "filled" | "ghost";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "border border-signal-blue text-signal-blue bg-transparent hover:bg-signal-blue/5 rounded-lg px-3 py-[5px]",
+    "border border-signal-blue text-signal-blue bg-transparent hover:bg-signal-blue/5 rounded-lg px-4 py-2.5",
   secondary:
-    "border border-twilight text-twilight bg-transparent hover:bg-twilight/5 rounded-lg px-3 py-[5px]",
+    "border border-twilight text-twilight bg-transparent hover:bg-twilight/5 rounded-lg px-4 py-2.5",
   filled:
-    "border border-twilight bg-dusk text-white hover:bg-twilight rounded-lg px-4 py-2",
+    "border border-twilight bg-dusk text-white hover:bg-twilight rounded-lg px-5 py-3",
   ghost:
     "border-none bg-transparent text-charcoal hover:text-graphite underline-offset-4 hover:underline px-0 py-0",
 };

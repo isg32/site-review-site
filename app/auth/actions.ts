@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 
 export type AuthActionState = { error?: string } | undefined;
 
@@ -13,7 +13,7 @@ export async function signUpWithEmail(
   const name = String(formData.get("name") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  const { error } = await auth.signUp.email({ email, name, password });
+  const { error } = await getAuth().signUp.email({ email, name, password });
   if (error) return { error: error.message };
   redirect("/dashboard");
 }
@@ -25,7 +25,7 @@ export async function signInWithEmail(
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  const { error } = await auth.signIn.email({ email, password });
+  const { error } = await getAuth().signIn.email({ email, password });
   if (error) return { error: error.message };
   redirect("/dashboard");
 }

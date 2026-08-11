@@ -21,9 +21,9 @@ export default function ReviewNotch({
   const [state, formAction, pending] = useActionState(boundAction, undefined);
 
   return (
-    <div className="fixed inset-x-0 bottom-6 z-50 flex flex-col items-center gap-3 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-4 sm:bottom-6 z-50 flex flex-col items-center gap-3 pointer-events-none px-4">
       {open && (
-        <div className="pointer-events-auto w-[92vw] max-w-sm rounded-2xl border border-twilight/20 bg-white/85 backdrop-blur-lg shadow-sm p-5">
+        <div className="pointer-events-auto w-full max-w-sm max-h-[75vh] overflow-y-auto rounded-2xl border border-twilight/20 bg-white/85 backdrop-blur-lg shadow-sm p-5 sm:p-6">
           {state?.success ? (
             <div className="text-center py-4">
               <p className="font-ppmondwest text-[18px] text-graphite">Thanks for the review!</p>
@@ -58,8 +58,8 @@ export default function ReviewNotch({
               </div>
               <Textarea label="Review" name="body" rows={3} required />
               {state?.error && <p className="text-[13px] text-red-600">{state.error}</p>}
-              <div className="flex items-center gap-3">
-                <Button type="submit" variant="filled" disabled={pending}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="submit" variant="filled" disabled={pending} className="flex-1">
                   {pending ? "Submitting…" : "Submit review"}
                 </Button>
                 <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
@@ -74,7 +74,7 @@ export default function ReviewNotch({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="pointer-events-auto flex items-center gap-2 rounded-full border border-twilight bg-white/90 backdrop-blur-md px-5 py-2.5 shadow-sm text-[15px] font-medium text-graphite hover:bg-white"
+        className="pointer-events-auto flex items-center gap-2 rounded-full border border-twilight bg-white/90 backdrop-blur-md px-5 py-3 shadow-sm text-[15px] font-medium text-graphite hover:bg-white"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#41a1cf" stroke="#41a1cf" strokeWidth="1.5">
           <path d="M12 2.5l2.9 6.28 6.9.62-5.2 4.66 1.55 6.94L12 17.6l-6.15 3.4 1.55-6.94-5.2-4.66 6.9-.62L12 2.5z" />

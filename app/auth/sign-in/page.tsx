@@ -11,7 +11,7 @@ export default function SignInPage() {
   const [state, formAction, pending] = useActionState(signInWithEmail, undefined);
 
   return (
-    <main className="flex-1 flex items-center justify-center px-6 py-24">
+    <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-24">
       <Card className="w-full max-w-sm">
         <h1 className="font-ppmondwest text-[27px] leading-[1.3] tracking-[-0.02em] text-graphite mb-1">
           Welcome back
@@ -31,7 +31,7 @@ export default function SignInPage() {
           {state?.error && (
             <p className="text-[13px] text-red-600">{state.error}</p>
           )}
-          <Button type="submit" variant="filled" disabled={pending} className="mt-2">
+          <Button type="submit" variant="filled" disabled={pending} className="mt-2 w-full">
             {pending ? "Signing in…" : "Sign in"}
           </Button>
         </form>

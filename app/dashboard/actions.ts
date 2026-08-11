@@ -3,7 +3,7 @@
 import { nanoid } from "nanoid";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 import { db } from "@/db";
 import { websites } from "@/db/schema";
 
@@ -23,7 +23,7 @@ export async function addWebsite(
   _prevState: AddWebsiteState,
   formData: FormData
 ): Promise<AddWebsiteState> {
-  const { data: session } = await auth.getSession();
+  const { data: session } = await getAuth().getSession();
   if (!session?.user) redirect("/auth/sign-in");
 
   const name = String(formData.get("name") ?? "").trim();
@@ -45,6 +45,6 @@ export async function addWebsite(
 }
 
 export async function signOutAction() {
-  await auth.signOut();
+  await getAuth().signOut();
   redirect("/");
 }

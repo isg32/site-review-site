@@ -10,7 +10,7 @@ export function Input({ label, id, className = "", ...rest }: InputProps) {
       )}
       <input
         id={id}
-        className={`bg-linen text-charcoal border-0 border-b border-charcoal/40 focus:border-signal-blue focus:outline-none px-3 py-2 text-[15px] placeholder:text-ash ${className}`}
+        className={`bg-linen text-charcoal border-0 border-b border-charcoal/40 focus:border-signal-blue focus:outline-none px-3.5 py-3 text-[16px] placeholder:text-ash ${className}`}
         {...rest}
       />
     </label>
@@ -29,7 +29,7 @@ export function Textarea({ label, id, className = "", ...rest }: TextareaProps) 
       )}
       <textarea
         id={id}
-        className={`bg-linen text-charcoal border-0 border-b border-charcoal/40 focus:border-signal-blue focus:outline-none px-3 py-2 text-[15px] placeholder:text-ash resize-none ${className}`}
+        className={`bg-linen text-charcoal border-0 border-b border-charcoal/40 focus:border-signal-blue focus:outline-none px-3.5 py-3 text-[16px] placeholder:text-ash resize-none ${className}`}
         {...rest}
       />
     </label>
